@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: backend-pod      
+  labels:
+    app: ecomerce-backtend
+spec:
+  containers:
+    - name: backend-container
+      image: my-backend-app:1.0   
+      ports:
+        - containerPort: 5000

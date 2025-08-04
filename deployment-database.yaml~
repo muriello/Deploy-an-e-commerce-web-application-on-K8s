@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: database-deployment
+  labels:
+    app: ecommerce-database-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ecommerce-database
+  template:
+    metadata:
+      labels:
+        app: ecommerce-frontend       
+    spec:
+      containers:
+        - name: frontend-container
+          image: nginx:latest
+          ports:
+            - containerPort: 80
